@@ -1,0 +1,12 @@
+export const CONDITION_GRADES = [
+  "BRAND NEW WITH BOX",
+  "BRAND NEW IN BOX SEALED",
+  "BRAND NEW WITHOUT BOX",
+  "MINT CONDITION",
+  "SLIGHTLY USED",
+  "FACTORY GREEN DENT",
+  "LCD SHADE",
+  "DEEP SCRATCH",
+] as const;
+
+export type ConditionGrade = (typeof CONDITION_GRADES)[number];

@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-outline-variant: 226 232 240;
+    --color-on-tertiary-fixed: 81 80 80;
+    --color-on-secondary: 255 255 255;
+    --color-primary-container: 204 251 255;
+    --color-inverse-on-surface: 85 85 85;
+    --color-surface-container-lowest: 255 255 255;
+    --color-primary-fixed: 204 251 255;
+    --color-error: 255 113 108;
+    --color-surface-tint: 0 163 173;
+    --color-inverse-primary: 0 106 113;
+    --color-on-secondary-fixed-variant: 132 0 179;
+    --color-surface-container-low: 255 255 255;
+    --color-on-secondary-container: 57 0 80;
+    --color-tertiary: 252 249 248;
+    --color-error-container: 159 5 25;
+    --color-surface: 255 255 255;
+    --color-surface-container-highest: 241 245 249;
+    --color-on-surface: 15 23 42;
+    --color-tertiary-dim: 237 234 234;
+    --color-secondary-fixed-dim: 234 174 255;
+    --color-on-error-container: 255 168 163;
+    --color-on-surface-variant: 71 85 105;
+    --color-surface-container: 255 255 255;
+    --color-tertiary-fixed: 255 255 255;
+    --color-inverse-surface: 14 14 14;
+    --color-on-primary-fixed: 0 63 67;
+    --color-error-dim: 215 56 59;
+    --color-surface-dim: 248 250 252;
+    --color-secondary: 124 58 237;
+    --color-on-primary-container: 0 83 89;
+    --color-tertiary-container: 237 234 234;
+    --color-on-tertiary: 96 95 94;
+    --color-outline: 203 213 225;
+    --color-secondary-dim: 109 40 217;
+    --color-primary: 0 163 173;
+    --color-on-error: 73 0 6;
+    --color-on-tertiary-fixed-variant: 110 109 109;
+    --color-on-background: 15 23 42;
+    --color-on-secondary-fixed: 88 0 121;
+    --color-secondary-container: 237 233 254;
+    --color-surface-container-high: 248 250 252;
+    --color-background: 248 250 252;
+    --color-on-primary: 255 255 255;
+    --color-primary-fixed-dim: 0 222 236;
+    --color-tertiary-fixed-dim: 243 240 239;
+    --color-on-primary-fixed-variant: 0 94 100;
+    --color-on-tertiary-container: 87 86 86;
+    --color-secondary-fixed: 241 193 255;
+    --color-surface-bright: 255 255 255;
+    --color-primary-dim: 0 222 236;
+    --color-surface-variant: 241 245 249;
+
+    --card-alpha: 0.92;
+    --card-border-alpha: 0.75;
+    --shadow-premium: 0px 28px 70px rgb(15 23 42 / 0.14);
+    --shadow-float: 0px 12px 35px rgb(15 23 42 / 0.12);
+    --shadow-inner: inset 0 0 0 1px rgb(var(--color-outline-variant) / 0.9);
+  }
+
+  .dark {
+    --color-outline-variant: 72 72 72;
+    --color-on-tertiary-fixed: 81 80 80;
+    --color-on-secondary: 57 0 80;
+    --color-primary-container: 0 238 252;
+    --color-inverse-on-surface: 85 85 85;
+    --color-surface-container-lowest: 0 0 0;
+    --color-primary-fixed: 0 238 252;
+    --color-error: 255 113 108;
+    --color-surface-tint: 143 245 255;
+    --color-inverse-primary: 0 106 113;
+    --color-on-secondary-fixed-variant: 132 0 179;
+    --color-surface-container-low: 19 19 19;
+    --color-on-secondary-container: 255 245 252;
+    --color-tertiary: 252 249 248;
+    --color-error-container: 159 5 25;
+    --color-surface: 14 14 14;
+    --color-surface-container-highest: 38 38 38;
+    --color-on-surface: 255 255 255;
+    --color-tertiary-dim: 237 234 234;
+    --color-secondary-fixed-dim: 234 174 255;
+    --color-on-error-container: 255 168 163;
+    --color-on-surface-variant: 171 171 171;
+    --color-surface-container: 25 25 25;
+    --color-tertiary-fixed: 255 255 255;
+    --color-inverse-surface: 249 249 249;
+    --color-on-primary-fixed: 0 63 67;
+    --color-error-dim: 215 56 59;
+    --color-surface-dim: 14 14 14;
+    --color-secondary: 214 116 255;
+    --color-on-primary-container: 0 83 89;
+    --color-tertiary-container: 237 234 234;
+    --color-on-tertiary: 96 95 94;
+    --color-outline: 117 117 117;
+    --color-secondary-dim: 187 0 252;
+    --color-primary: 143 245 255;
+    --color-on-error: 73 0 6;
+    --color-on-tertiary-fixed-variant: 110 109 109;
+    --color-on-background: 255 255 255;
+    --color-on-secondary-fixed: 88 0 121;
+    --color-secondary-container: 153 0 207;
+    --color-surface-container-high: 31 31 31;
+    --color-background: 14 14 14;
+    --color-on-primary: 0 93 99;
+    --color-primary-fixed-dim: 0 222 236;
+    --color-tertiary-fixed-dim: 243 240 239;
+    --color-on-primary-fixed-variant: 0 94 100;
+    --color-on-tertiary-container: 87 86 86;
+    --color-secondary-fixed: 241 193 255;
+    --color-surface-bright: 44 44 44;
+    --color-primary-dim: 0 222 236;
+    --color-surface-variant: 38 38 38;
+
+    --card-alpha: 0.72;
+    --card-border-alpha: 0.30;
+    --shadow-premium: 0px 20px 40px rgb(214 116 255 / 0.04);
+    --shadow-float: 0px 20px 50px rgb(0 0 0 / 0.35);
+    --shadow-inner: inset 0 0 0 1px rgb(72 72 72 / 0.15);
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    min-width: 0;
+  }
+
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: radial-gradient(circle at top right, rgb(var(--color-primary) / 0.08), transparent),
+                radial-gradient(circle at bottom left, rgb(var(--color-secondary) / 0.08), transparent),
+                rgb(var(--color-background));
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgb(var(--color-surface-container) / var(--card-alpha));
+    border: 1px solid rgb(var(--color-outline-variant) / var(--card-border-alpha));
+    backdrop-filter: blur(24px);
+  }
+  
+  .premium-shadow {
+    box-shadow: var(--shadow-premium);
+  }
+
+  .float-shadow {
+    box-shadow: var(--shadow-float);
+  }
+  
+  .inner-glow {
+    box-shadow: var(--shadow-inner);
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

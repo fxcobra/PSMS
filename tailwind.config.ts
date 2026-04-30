@@ -1,0 +1,88 @@
+import type { Config } from "tailwindcss";
+
+const c = (name: string) => `rgb(var(--color-${name}) / <alpha-value>)`;
+
+const config: Config = {
+  content: [
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "outline-variant": c("outline-variant"),
+        "on-tertiary-fixed": c("on-tertiary-fixed"),
+        "on-secondary": c("on-secondary"),
+        "primary-container": c("primary-container"),
+        "inverse-on-surface": c("inverse-on-surface"),
+        "surface-container-lowest": c("surface-container-lowest"),
+        "primary-fixed": c("primary-fixed"),
+        "error": c("error"),
+        "surface-tint": c("surface-tint"),
+        "inverse-primary": c("inverse-primary"),
+        "on-secondary-fixed-variant": c("on-secondary-fixed-variant"),
+        "surface-container-low": c("surface-container-low"),
+        "on-secondary-container": c("on-secondary-container"),
+        "tertiary": c("tertiary"),
+        "error-container": c("error-container"),
+        "surface": c("surface"),
+        "surface-container-highest": c("surface-container-highest"),
+        "on-surface": c("on-surface"),
+        "tertiary-dim": c("tertiary-dim"),
+        "secondary-fixed-dim": c("secondary-fixed-dim"),
+        "on-error-container": c("on-error-container"),
+        "on-surface-variant": c("on-surface-variant"),
+        "surface-container": c("surface-container"),
+        "tertiary-fixed": c("tertiary-fixed"),
+        "inverse-surface": c("inverse-surface"),
+        "on-primary-fixed": c("on-primary-fixed"),
+        "error-dim": c("error-dim"),
+        "surface-dim": c("surface-dim"),
+        "secondary": c("secondary"),
+        "on-primary-container": c("on-primary-container"),
+        "tertiary-container": c("tertiary-container"),
+        "on-tertiary": c("on-tertiary"),
+        "outline": c("outline"),
+        "secondary-dim": c("secondary-dim"),
+        "primary": c("primary"),
+        "on-error": c("on-error"),
+        "on-tertiary-fixed-variant": c("on-tertiary-fixed-variant"),
+        "on-background": c("on-background"),
+        "on-secondary-fixed": c("on-secondary-fixed"),
+        "secondary-container": c("secondary-container"),
+        "surface-container-high": c("surface-container-high"),
+        "background": c("background"),
+        "on-primary": c("on-primary"),
+        "primary-fixed-dim": c("primary-fixed-dim"),
+        "tertiary-fixed-dim": c("tertiary-fixed-dim"),
+        "on-primary-fixed-variant": c("on-primary-fixed-variant"),
+        "on-tertiary-container": c("on-tertiary-container"),
+        "secondary-fixed": c("secondary-fixed"),
+        "surface-bright": c("surface-bright"),
+        "primary-dim": c("primary-dim"),
+        "surface-variant": c("surface-variant"),
+        "white": c("on-surface"),
+        "black": c("surface"),
+      },
+      borderRadius: {
+        "DEFAULT": "1rem",
+        "lg": "2rem",
+        "xl": "3rem",
+        "full": "9999px"
+      },
+      fontFamily: {
+        "headline": ["Inter", "sans-serif"],
+        "body": ["Inter", "sans-serif"],
+        "label": ["Inter", "sans-serif"]
+      },
+      backgroundImage: {
+        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
+        "gradient-conic": "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      },
+    },
+  },
+  plugins: [],
+};
+export default config;

@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE `product` ADD COLUMN `quantity` INTEGER NOT NULL DEFAULT 1,
+    ADD COLUMN `ram` VARCHAR(191) NULL,
+    ADD COLUMN `storage` VARCHAR(191) NULL;

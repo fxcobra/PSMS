@@ -1,0 +1,280 @@
+Think of this system as a digital bridge between a market in China and a shop in Ghana. It’s designed to make sure every single phone is tracked from the moment it’s picked up to the moment it’s handed to a customer.
+
+Here is the story of how a phone moves through the system:
+
+### 1. The Market in China (The Starting Point)
+The journey begins with the **Manager** at the phone market. Instead of writing things down in a notebook, he uses the app. He searches for a phone (like an "iPhone 15") using a built-in search tool that automatically knows all the specs. He enters the **IMEI number** (the phone's unique fingerprint) and notes down if it has any "shades" or "dents" like a "factory green dent." 
+
+Once he has a collection of phones, he puts them into a **"Batch"** in the system and marks them as **"In Transit."**
+
+### 2. The Online Shop (The Pre-order Phase)
+As soon as the Manager hits "save" in China, those phones appear on the website in Ghana under a **"Coming Soon"** section. 
+* A customer in Ghana can browse these phones and see the exact condition (including photos of any dents). 
+* If they want one, they click **Pre-order**. 
+* They choose how they want it delivered (e.g., "Express 3-day delivery") and pay a deposit through **Paystack**. 
+* The system then "locks" that specific phone so no one else can buy it.
+
+### 3. The Local Shop Entry (Ghana Inventory)
+At the same time, the **Sales Admin** in Ghana might have phones already sitting in the shop. They can add these directly to the system. These phones appear in an **"Available Now"** section. Customers can buy these instantly for full price plus delivery, and they are ready for pickup or immediate dispatch.
+
+### 4. Arrival in Ghana (The Notification)
+When the shipment from China finally arrives at the shop in Ghana, the **Sales Admin** opens the app and clicks **"Batch Received."** This is where the "magic" happens. The system automatically looks at everyone who pre-ordered a phone from that specific box and sends them a **WhatsApp message** via the **Baileys** system. It tells them: *"Your phone is finally here! We are unboxing it now."* This happens instantly, so the staff doesn't have to spend hours calling people one by one.
+
+### 5. Fulfillment and Delivery
+Now, the **Sales Agent** takes over. They scan the phones as they come out of the box. 
+* If a phone was **Pre-ordered**, the system tells the agent which customer it belongs to.
+* If a phone **wasn't pre-ordered**, the system automatically moves it to the "Available Now" list for walk-in customers to buy.
+
+If the customer chose a delivery option, the Admin marks the order as "Dispatched," and the system sends another WhatsApp alert to the customer with the delivery details.
+
+### 6. The Manager’s Birds-Eye View
+Back in China (or anywhere in the world), the **Manager** can log in to a dashboard. He can see exactly how much he spent in China, how much was spent on shipping and clearing in Ghana, and exactly how much profit the shop is making. He can see which phones are selling fast and which ones are still sitting on the shelf.
+
+---
+
+**In short:** The system removes the guesswork. The Manager knows what he bought, the Admin knows what is arriving, the Agent knows what to sell, and the Customer is kept in the loop every step of the way through WhatsApp and secure payments.
+
+
+
+This is the comprehensive logic and structural documentation for your mobile shop management system. It is designed to bridge the gap between sourcing in **China** and retail operations in **Ghana**.
+
+---
+
+## 1. System Architecture & Roles
+The system is a multi-user web application with a centralized database, integrated with **Paystack** for payments, **Baileys** for WhatsApp automation, and a **Device API** for product data.
+
+### User Permissions
+* **Manager (China):** High-level control. Manages China sourcing, batches, landing costs, and global profit reports.
+* **Sales Admin (Ghana):** Local operations. Manages local inventory, **Delivery Prices**, receiving batches, and triggering notifications.
+* **Sales Agent (Ghana):** Retail front-facing. Processes walk-in sales, verifies IMEI pickups, and updates delivery statuses.
+
+---
+
+## 2. Inventory Inflow Logic (The Two Streams)
+
+### Stream A: The Import Path (Manager in China)
+1.  **Market Sourcing:** Manager finds a phone and searches the **Global Device API**.
+2.  **Product Auto-Fill:** System pulls Brand, Model, and Specs(can edit phones multiple specs)  automatically.
+3.  **Unique Entry:** Manager enters the **IMEI** (Primary Key) and **Purchase Price** (CNY/USD).
+4.  **Condition Grading:** Manager selects specific flags:
+    * **Dents:** None, Minor, Factory Green Dent, Black Dent.
+    * **Screen:** Clear, Light Shade, Heavy Shade.
+5.  **Batching:** Units are assigned to a **Batch ID**. Status: `In Transit`.
+6.  **Add Phone's pictures and quantity.
+
+### Stream B: The Local Path (Sales Admin in Ghana)
+1.  **Local Entry:** Admin adds phones already at the shop (trade-ins or local buy-ins).
+2.  **Immediate Listing:** Admin uses the same Device API/IMEI logic but skips "Batching."
+3.  **Status:** `In Stock`. These appear immediately in the "Available Now" web tab.
+
+---
+
+## 3. The Customer Storefront Logic
+The web app displays products based on their current status in the lifecycle.
+
+| Tab | Status Source | Action | Payment Logic |
+| :--- | :--- | :--- | :--- |
+| **Available Now** | `In Stock` (Local + Arrived) | Buy Now | Full Price + Delivery Fee |
+| **Coming Soon** | `In Transit` (China Batch) | Pre-order | Deposit + Delivery Fee |
+
+---
+
+## 4. Delivery & Logistics Configuration
+A dedicated module for the **Sales Admin** to manage shipping costs.
+* **Dynamic Settings:** Admin creates options (e.g., "Express Accra," "Standard Nationwide").
+* **Fields:** Name, Price (GHS), and Timeframe (e.g., 3–6 days).
+* **Checkout Integration:** During Paystack checkout, the system forces the user to select a delivery option (or "Store Pickup" for GHS 0). The selected cost is added to the transaction.
+
+
+
+---
+
+## 5. Payment & Reservation Logic (Paystack)
+1.  **The 15-Minute Lock:** When a customer clicks "Pay," the specific IMEI is hidden from other users for 15 minutes to prevent double-booking.
+2.  **Webhook Confirmation:** Once Paystack confirms payment:
+    * Status changes to `Pre-ordered` (for transit items) or `Sold` (for local items).
+    * System generates a **Digital Receipt**.
+3.  **Baileys Action:** The system automatically sends the Receipt PDF to the customer’s WhatsApp.
+
+---
+
+## 6. Batch Arrival & Automation (The "Ghana Handover")
+This is the core automation trigger once the shipment arrives in Ghana.
+
+1.  **Admin Trigger:** Sales Admin marks a Batch as **"Received."**
+2.  **The Baileys Fan-Out:**
+    * System identifies all `Pre-ordered` IMEIs in that Batch.
+    * **WhatsApp Notification:** Baileys sends a blast to all owners: *"Your [Model] is here! Our team is unboxing now."*
+    * **Queue Logic:** Messages are sent with a 5–15 second random delay to prevent WhatsApp bans.
+3.  **Inventory Promotion:** Any item in the batch **not** pre-ordered is automatically moved to `In Stock` and appears in the "Available Now" tab.
+
+---
+
+## 7. Operational Workflow Summary
+
+### Step 1: China (Manager)
+* Create Batch -> Add Phones (IMEI + Condition) -> Set "In Transit".
+
+### Step 2: Web App (Public)
+* Customer views condition photos -> Selects Delivery Option -> Pays via Paystack.
+
+### Step 3: Ghana Arrival (Sales Admin)
+* Mark Batch "Received" -> **(Auto-WhatsApp via Baileys)** -> Scan IMEIs to verify.
+
+### Step 4: Fulfillment (Sales Agent)
+* Customer arrives for pickup or Rider is dispatched.
+* Agent scans IMEI -> Status moves to `Delivered`.
+
+---
+
+## 8. Financial Logic & Reporting
+* **Exchange Rate:** Manager sets a daily CNY/GHS rate.
+* **Landing Cost Calculation:** $$Unit Cost = Purchase Price + \left(\frac{Total Shipping + Duties}{Total Units}\right)$$
+* **Profit Tracking:** System reports Net Profit by subtracting Unit Cost and Delivery Costs from the Selling Price.
+
+---
+
+## 9. Technical Integration Requirements
+* **Backend:** Node.js (required for the **Baileys** library).
+* **WhatsApp:** A dedicated phone with a local SIM for Baileys "Linked Device" connection.
+* **Payments:** Paystack Public/Secret Keys for API integration.
+* **Data:** Global Device API (e.g., DeviceAtlas or similar) for auto-populating specs.
+
+
+
+Integration of TensorFlow.js and Transformers.js to handle automated hardware identification and intelligent customer communication.
+
+---
+
+## 1. AI Hardware Identification (TensorFlow.js)
+Instead of manual typing, the system uses on-device Computer Vision to pull data directly from the physical phone.
+
+### **The Feature: Smart IMEI & Serial Scanner**
+* **Technology:** TensorFlow.js with a specialized **OCR (Optical Character Recognition)** model (like Tesseract.js or a custom CNN).
+* **The Flow:**
+    1.  **Trigger:** The Manager (China) or Admin (Ghana) clicks the "Scan" icon next to the IMEI field.
+    2.  **Viewfinder:** A "OneUI 8.5" style glassmorphic camera overlay opens.
+    3.  **Processing:** The model identifies the barcode or text string on the back of the phone or the "About" screen.
+    4.  **Validation:** The system runs a **Luhn Algorithm** check (standard for IMEIs) to ensure the 15-digit number is valid before saving.
+* **Benefit:** Zero typing errors. It ensures that the phone bought in China is the exact same one sold in Ghana.
+
+
+
+---
+
+## 2. Intelligent Customer Service (Transformers.js)
+By running **Transformers.js** on your Node.js backend alongside the **Baileys** service, the system can "read" and "respond" to WhatsApp messages automatically.
+
+### **A. The Feature: Intent-Based Auto-Reply**
+* **Technology:** A pre-trained Natural Language Processing (NLP) model (like `Xenova/distilbert-base-uncased`).
+* **The Flow:**
+    1.  **Input:** A customer replies to an arrival notification: *"How can I get to your shop in Accra?"*
+    2.  **Analysis:** The model categorizes the intent as `Location_Inquiry`.
+    3.  **Action:** The system automatically pulls the shop's Google Maps link and opening hours from your "Shop Settings" and sends it back via Baileys.
+
+### **B. The Feature: Sentiment & Urgency Flagging**
+* **Technology:** `Xenova/bert-base-multilingual-uncased-sentiment`.
+* **The Flow:**
+    1.  **Input:** A customer messages: *"I paid my deposit 3 days ago and no one has called me, I am very upset."*
+    2.  **Analysis:** The model detects `Negative Sentiment` and `High Urgency`.
+    3.  **Action:** Instead of an auto-reply, the system moves this chat to the top of the **Sales Admin’s** dashboard with a **Glowing Red Pulse** animation (OneUI style) and sends a notification: *"High Priority: Upset Customer."*
+
+
+
+---
+
+## 3. Implementation Logic & Data Privacy
+
+### **Operational Constraints**
+| Feature | Location | Why? |
+| :--- | :--- | :--- |
+| **IMEI Scanner** | **Client-Side (Browser)** | Uses the phone's GPU for real-time camera feedback and privacy (image never leaves the device). |
+| **CS Agent** | **Server-Side (Node.js)** | Needs to be "always on" to monitor Baileys messages even when the web app is closed. |
+
+### **The "Smart Feedback" UI Loop**
+1.  **Scanning State:** When the scanner is active, the UI shows a "Liquid Border" that glows green when it detects text.
+2.  **AI Confidence:** If the OCR is 90% sure, it auto-fills. If it’s 60% sure, it highlights the text in yellow for the Manager to double-check.
+3.  **CS Dashboard:** The Admin sees a "Smart Inbox" where messages are sorted by **AI-Tags** (e.g., `Payment Query`, `Delivery Status`, `General Greeting`).
+
+---
+
+## 4. Why This Matters
+* **Speed:** The Manager can process a batch of 50 phones 3x faster using the OCR scanner.
+* **Scalability:** The Sales Admin doesn't get overwhelmed by 200 "Thank you" or "Where are you?" messages; the AI handles the noise, leaving the Admin to focus on actual sales and complaints.
+
+
+
+To match the aesthetic of **iOS 26** and **OneUI 8.5**, the UI needs to feel "alive." We are looking at a **Glassmorphic Neumorphism** style—where elements feel like frosted glass floating over soft, blurred backgrounds, with high-velocity but smooth physics-based animations.
+
+Here is the blueprint for the UI design:
+
+---
+
+## 1. The Design Language (Visual Identity)
+
+* **Surface & Depth:** Use **Dynamic Frosting**. In Light Mode, surfaces are 70% transparent white with a high-intensity background blur. In Dark Mode, they are deep charcoal with a subtle "inner glow" on the borders to create depth.
+* **Corners:** Ultra-wide "Squircle" corners (standard for iOS and Samsung). Every card and button should have a radius between **28px and 34px**.
+* **Typography:** A variable font that shifts weight. **Inter Variable** or **SF Pro Display**. Headers should be bold and thick, while body text is clean and spacious.
+
+---
+
+## 2. Key UI Components (Cards & Bubbles)
+
+### The "Pulse" Dashboard Card
+Instead of flat squares, the main inventory units are **Floating Bubbles**.
+* **Animation:** A subtle "breathing" scale effect (scaling from 1.0 to 1.02) when the user hovers or lingers on a phone model.
+* **Content:** The phone image should "pop" out of the card frame (Z-axis elevation).
+* **Condition Badges:** Small, pill-shaped bubbles (e.g., "Factory Green Dent") that have a soft glow matching the color of the defect category.
+
+### The "Glass" Navigation Bar
+A floating dock at the bottom of the screen (Mobile) or the side (Web).
+* **OneUI Influence:** Large interactive areas at the bottom half of the screen for easy one-handed reach.
+* **iOS Influence:** Haptic feedback simulation—when you tap a menu item, the icon "squishes" and bounces back.
+
+---
+
+## 3. The Workflow Animations & Transitions
+
+* **The "Swoosh" Entry:** When the Manager adds a phone in China, the new entry doesn't just appear; it "swooshes" in from the top, expanding from a tiny dot into a full-sized card.
+* **The Paystack "Success" Ripple:** Once a payment is confirmed, a circular ripple effect originates from the "Pay" button, changing the entire screen's accent color to green for 2 seconds before transitioning to the receipt view.
+* **Batch Arrival "Confetti":** When the Admin marks a batch as received, the "WhatsApp Sending" icons fly across the screen like little paper planes to symbolize the Baileys notifications being sent.
+* **Theme Switching:** A "Moon to Sun" liquid morph animation. When toggling Dark/Light mode, the dark color "pours" across the screen like ink.
+
+---
+
+## 4. Mobile vs. Web Adaptation
+
+### Mobile View (iOS 26 / OneUI 8.5 Hybrid)
+* **Cards:** Full-width "Shelf" views. You swipe horizontally to see different batches.
+* **Gestures:** Swipe down on a phone card to see the full IMEI history. Swipe right to "Quick Notify" a customer via Baileys.
+* **Bottom Sheet:** All forms (adding a phone or editing delivery price) slide up from the bottom with a springy bounce.
+
+### Web View (Desktop Admin Dashboard)
+* **Bento Grid Layout:** The dashboard is a "Bento Box"—multiple glass cards of different sizes fitting perfectly together. 
+* **Sidebar:** A transparent, blurred sidebar that expands when hovered.
+* **Live Map:** A soft-glow map showing the "In Transit" route from China to Ghana with a moving "pulse" line.
+
+---
+
+## 5. The "Magic" Features (UI Logic)
+
+* **The Search Bar:** When the Manager types a phone name, the suggestions don't just drop down; they "bloom" out like petals.
+* **The "Shade/Dent" Visualizer:** Instead of just text, there is a 3D-style phone wireframe. When the Manager clicks "Factory Green Dent," that specific spot on the wireframe glows to show exactly where the damage is.
+* **Haptic Transitions:** On mobile, every state change (e.g., Marking a phone as "Sold") triggers a specific vibration pattern (Short-Short-Long) to give a premium feel.
+
+---
+
+## 6. Theme Preview
+
+| Feature | **Light Theme (iOS Sky)** | **Dark Theme (OneUI Night)** |
+| :--- | :--- | :--- |
+| **Background** | Soft Mesh Gradient (Blue/Purple) | Deep Navy/OLED Black |
+| **Cards** | Pure White (80% Alpha) + Blur | Deep Grey (40% Alpha) + Blur |
+| **Accents** | Electric Blue / Soft Pink | Neon Cyan / Violet |
+| **Shadows** | Soft, Long, Low-opacity Blue | Vibrant Outer Glows |
+
+
+
+This UI doesn't just look like a tool; it looks like a high-end consumer app. It makes the Manager in China and the Admin in Ghana feel like they are using a "Pro" level system. 
+
+**Lottie animations** for the loading icons (e.g., a tiny 3D phone flying in a plane for "In Transit")

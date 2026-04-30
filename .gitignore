@@ -1,0 +1,32 @@
+node_modules
+.next
+.next/
+out
+out/
+dist
+dist/
+build
+build/
+.turbo
+.vercel
+
+# Logs
+*.log
+*.out
+*.err
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+*.tsbuildinfo
+
+# Keep environment variables out of version control
+.env
+.env.*
+
+# Prisma generated
+/src/generated/prisma
+
+# OS
+.DS_Store
